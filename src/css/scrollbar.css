@@ -1,0 +1,36 @@
+/* ===== Scrollbar CSS ===== */
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #582965 #f1e9e9;
+}
+
+.modo-escuro * {
+    scrollbar-color: #9b59b6 #2a2a2a;
+}
+
+/* Chrome, Edge e Safari */
+*::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+*::-webkit-scrollbar-track {
+    background: #f1e9e9;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: #582965;
+    border-radius: 10px;
+    border: 3px solid #ffffff;
+}
+
+.modo-escuro *::-webkit-scrollbar-track {
+    background: #2a2a2a;
+}
+
+.modo-escuro *::-webkit-scrollbar-thumb {
+    background-color: #9b59b6;
+    border-color: #2a2a2a;
+}

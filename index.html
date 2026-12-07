@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pokédex com todos os Pokémon: busca, filtros, detalhes, evoluções, fraquezas e montagem de equipe.">
+    <meta name="theme-color" content="#e3350d">
+    <title>Pokédex</title>
+    <link rel="icon" type="image/png" href="./src/imagens/pokeball.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,500;0,800;1,500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./src/css/reset.css">
+    <link rel="stylesheet" href="./src/css/estilos.css">
+    <link rel="stylesheet" href="./src/css/scrollbar.css">
+</head>
+
+<body>
+    <header>
+        <a href="#" class="marca" id="link-inicio" aria-label="Voltar ao início">
+            <img src="./src/imagens/pokeball.png" alt="pokeball" class="logo">
+            <span class="titulo">Pokédex</span>
+        </a>
+        <div class="acoes-cabecalho">
+            <button id="botao-equipe" class="botao-equipe" aria-label="Abrir minha equipe">
+                Minha equipe <span class="contador-equipe" id="contador-equipe">0/6</span>
+            </button>
+            <button id="botao-alterar-tema" aria-label="Alterar tema">
+                <img src="./src/imagens/sun.png" alt="imagem do sol" class="imagem-botao">
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="barra-ferramentas" aria-label="Busca e filtros">
+            <div class="campo-busca">
+                <input type="search" id="busca" placeholder="Buscar por nome ou número..." autocomplete="off"
+                    aria-label="Buscar Pokémon">
+            </div>
+            <select id="filtro-tipo" aria-label="Filtrar por tipo">
+                <option value="">Todos os tipos</option>
+            </select>
+            <select id="filtro-geracao" aria-label="Filtrar por geração">
+                <option value="">Todas as gerações</option>
+            </select>
+            <select id="ordenacao" aria-label="Ordenar">
+                <option value="numero-asc">Número (menor)</option>
+                <option value="numero-desc">Número (maior)</option>
+                <option value="nome-asc">Nome (A-Z)</option>
+                <option value="nome-desc">Nome (Z-A)</option>
+            </select>
+            <button id="botao-favoritos" class="botao-ferramenta" aria-pressed="false">★ Favoritos</button>
+            <button id="botao-aleatorio" class="botao-ferramenta">🎲 Aleatório</button>
+            <button id="botao-limpar" class="botao-ferramenta botao-secundario">Limpar filtros</button>
+        </section>
+
+        <div id="aviso" class="aviso" hidden></div>
+        <p class="resumo" id="resumo" aria-live="polite">Carregando Pokédex...</p>
+
+        <ul class="listagem-pokemon" id="listagem-pokemon"></ul>
+
+        <div class="rodape-lista">
+            <div id="sentinela" aria-hidden="true"></div>
+            <button id="botao-carregar-mais" class="botao-ferramenta" hidden>Carregar mais</button>
+        </div>
+    </main>
+
+    <!-- Detalhes do Pokémon -->
+    <dialog id="modal-pokemon" class="modal" aria-labelledby="modal-nome">
+        <div class="modal-conteudo" id="modal-conteudo">
+            <div class="modal-topo">
+                <button class="botao-navegar" id="modal-anterior" aria-label="Pokémon anterior">‹</button>
+                <div class="modal-titulo">
+                    <span id="modal-numero" class="modal-numero"></span>
+                    <h2 id="modal-nome"></h2>
+                    <span id="modal-especie" class="modal-especie"></span>
+                </div>
+                <button class="botao-navegar" id="modal-proximo" aria-label="Próximo Pokémon">›</button>
+                <button class="botao-fechar" id="modal-fechar" aria-label="Fechar">✕</button>
+            </div>
+
+            <div class="modal-destaque">
+                <img id="modal-imagem" class="modal-imagem" alt="">
+                <ul class="tipos" id="modal-tipos"></ul>
+                <div class="modal-acoes">
+                    <button id="modal-favorito" class="botao-acao" aria-pressed="false">☆ Favoritar</button>
+                    <button id="modal-shiny" class="botao-acao" aria-pressed="false">✨ Shiny</button>
+                    <button id="modal-som" class="botao-acao">🔊 Ouvir</button>
+                    <button id="modal-equipe" class="botao-acao">＋ Equipe</button>
+                </div>
+            </div>
+
+            <nav class="abas" role="tablist">
+                <button class="aba ativa" role="tab" data-aba="sobre" aria-selected="true">Sobre</button>
+                <button class="aba" role="tab" data-aba="status" aria-selected="false">Status</button>
+                <button class="aba" role="tab" data-aba="evolucoes" aria-selected="false">Evoluções</button>
+                <button class="aba" role="tab" data-aba="fraquezas" aria-selected="false">Fraquezas</button>
+            </nav>
+
+            <section class="painel-aba ativo" data-painel="sobre" id="painel-sobre"></section>
+            <section class="painel-aba" data-painel="status" id="painel-status"></section>
+            <section class="painel-aba" data-painel="evolucoes" id="painel-evolucoes"></section>
+            <section class="painel-aba" data-painel="fraquezas" id="painel-fraquezas"></section>
+        </div>
+    </dialog>
+
+    <!-- Equipe -->
+    <dialog id="painel-equipe" class="modal modal-equipe" aria-labelledby="titulo-equipe">
+        <div class="modal-conteudo">
+            <div class="modal-topo">
+                <h2 id="titulo-equipe">Minha equipe</h2>
+                <button class="botao-fechar" id="equipe-fechar" aria-label="Fechar">✕</button>
+            </div>
+            <ul class="slots-equipe" id="slots-equipe"></ul>
+            <h3 class="subtitulo">Análise defensiva da equipe</h3>
+            <p class="dica">Quantos membros recebem dano aumentado (fracos) ou reduzido (resistentes) de cada tipo.</p>
+            <div class="analise-equipe" id="analise-equipe"></div>
+            <button id="equipe-limpar" class="botao-ferramenta botao-secundario">Esvaziar equipe</button>
+        </div>
+    </dialog>
+
+    <button id="botao-topo" class="botao-topo" aria-label="Voltar ao topo" hidden>↑</button>
+
+    <footer>
+        <p>Dados e imagens: <a href="https://pokeapi.co" target="_blank" rel="noopener">PokeAPI</a>.
+            Pokémon e seus nomes são marcas da Nintendo, Game Freak e The Pokémon Company.</p>
+    </footer>
+
+    <script src="./src/js/dados.js"></script>
+    <script src="./src/js/api.js"></script>
+    <script src="./src/js/utilidades.js"></script>
+    <script src="./src/js/equipe.js"></script>
+    <script src="./src/js/modal.js"></script>
+    <script src="./src/js/index.js"></script>
+</body>
+
+</html>

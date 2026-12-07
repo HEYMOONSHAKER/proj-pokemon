@@ -1,0 +1,1066 @@
+/* =========================================================
+   VARIÁVEIS DE TEMA
+   ========================================================= */
+:root {
+    --fundo: #5e5b5bad;
+    --texto: #333333;
+    --cartao: #d8e3ec;
+    --cartao-hover: #96e9e6;
+    --superficie: #f4f7fa;
+    --borda: #333333;
+    --campo: #ffffff;
+    --destaque: #e3350d;
+    --sombra: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+body.modo-escuro {
+    --fundo: #212121;
+    --texto: #f5f5f5;
+    --cartao: #333538;
+    --cartao-hover: #24514f;
+    --superficie: #2a2b2e;
+    --borda: #8d8d8d;
+    --campo: #3a3b3e;
+    --sombra: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    max-width: 1280px;
+    margin: 0 auto;
+    background-color: var(--fundo);
+    color: var(--texto);
+    transition: background-color 0.2s ease-in-out;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body.sem-rolagem {
+    overflow: hidden;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+:focus-visible {
+    outline: 3px solid var(--destaque);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   CABEÇALHO
+   ========================================================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    gap: 15px;
+}
+
+header .marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: inherit;
+    text-decoration: none;
+}
+
+header .titulo {
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+header .logo,
+header .imagem-botao {
+    width: 30px;
+    transition: 0.2s ease-in-out;
+}
+
+header .acoes-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+header #botao-alterar-tema {
+    background: none;
+    border: none;
+    display: flex;
+}
+
+header .logo:hover,
+header .imagem-botao:hover,
+main .cartao-pokemon:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+header .logo:hover {
+    transform: rotate(-25deg) scale(1.1);
+}
+
+.botao-equipe {
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s ease-in-out;
+}
+
+.botao-equipe:hover {
+    background-color: var(--cartao-hover);
+}
+
+.contador-equipe {
+    background-color: var(--destaque);
+    color: #fff;
+    border-radius: 10px;
+    padding: 1px 8px;
+    margin-left: 4px;
+    font-size: 12px;
+}
+
+/* =========================================================
+   BARRA DE FERRAMENTAS
+   ========================================================= */
+main {
+    padding: 25px;
+    flex: 1;
+}
+
+.barra-ferramentas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 12px;
+    border-radius: 15px;
+    background-color: var(--superficie);
+    box-shadow: var(--sombra);
+}
+
+.campo-busca {
+    flex: 1 1 240px;
+}
+
+.barra-ferramentas input,
+.barra-ferramentas select {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--borda);
+    background-color: var(--campo);
+    font-size: 14px;
+}
+
+.barra-ferramentas select {
+    width: auto;
+    flex: 0 1 auto;
+}
+
+.botao-ferramenta {
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--borda);
+    background-color: var(--cartao);
+    font-size: 14px;
+    transition: 0.2s ease-in-out;
+    white-space: nowrap;
+}
+
+.botao-ferramenta:hover {
+    background-color: var(--cartao-hover);
+}
+
+.botao-ferramenta.ativo {
+    background-color: #ffcb05;
+    color: #333;
+    border-color: #c79f00;
+}
+
+.botao-secundario {
+    background: transparent;
+}
+
+.resumo {
+    font-size: 14px;
+    margin: 0 0 20px 5px;
+    opacity: 0.85;
+}
+
+.aviso {
+    background-color: #fff3cd;
+    color: #664d03;
+    border: 1px solid #ffda6a;
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.aviso[hidden] {
+    display: none;
+}
+
+.aviso button {
+    background-color: #664d03;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+/* =========================================================
+   CARTÕES (estilo original mantido)
+   ========================================================= */
+main .listagem-pokemon {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+main .cartao-pokemon {
+    background-color: var(--cartao);
+    width: 200px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    border-radius: 15px;
+    transition: 0.2s ease-in-out;
+    position: relative;
+    border-top: 5px solid var(--cor-tipo, transparent);
+    animation: surgir 0.3s ease-out both;
+}
+
+@keyframes surgir {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+
+main .cartao-pokemon:hover {
+    background-color: var(--cartao-hover);
+    box-shadow: var(--sombra);
+}
+
+main .cartao-pokemon .informacoes {
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    width: 100%;
+}
+
+main .cartao-pokemon .informacoes span {
+    padding: 5px;
+    text-transform: uppercase;
+    font-size: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+main .cartao-pokemon .informacoes span:last-child {
+    flex-shrink: 0;
+    opacity: 0.8;
+}
+
+main .cartao-pokemon .gif {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    image-rendering: auto;
+}
+
+main .cartao-pokemon .tipos,
+.modal .tipos {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.tipo {
+    padding: 8px;
+    border-radius: 10px;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    font-size: 14px;
+    font-weight: 500;
+    font-style: normal;
+}
+
+main .cartao-pokemon .tipo,
+.modal-destaque .tipo {
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+main .cartao-pokemon .tipo:hover,
+.modal-destaque .tipo:hover {
+    filter: brightness(1.15);
+}
+
+main .descricao {
+    max-height: 80px;
+    overflow-y: auto;
+    font-size: 14px;
+    padding-right: 10px;
+    width: 100%;
+}
+
+.botao-favoritar {
+    position: absolute;
+    top: -12px;
+    right: -10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--borda);
+    background-color: var(--campo);
+    font-size: 17px;
+    line-height: 1;
+    opacity: 0;
+    transition: 0.2s ease-in-out;
+}
+
+.cartao-pokemon:hover .botao-favoritar,
+.cartao-pokemon:focus-within .botao-favoritar,
+.botao-favoritar.ativo {
+    opacity: 1;
+}
+
+.botao-favoritar.ativo {
+    color: #e0a800;
+    border-color: #e0a800;
+}
+
+@media (hover: none) {
+    .botao-favoritar {
+        opacity: 1;
+    }
+}
+
+/* Esqueleto de carregamento */
+.cartao-esqueleto {
+    pointer-events: none;
+    min-height: 300px;
+    animation: none;
+}
+
+.cartao-esqueleto > div {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.08));
+    background-size: 200% 100%;
+    animation: brilho 1.2s infinite linear;
+    border-radius: 10px;
+}
+
+.modo-escuro .cartao-esqueleto > div {
+    background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+}
+
+.cartao-esqueleto .barra { width: 100%; height: 30px; }
+.cartao-esqueleto .barra.curta { width: 60%; }
+.cartao-esqueleto .circulo { width: 90px; height: 90px; border-radius: 50%; }
+
+@keyframes brilho {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+.lista-vazia {
+    text-align: center;
+    padding: 50px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.lista-vazia img {
+    width: 60px;
+    opacity: 0.6;
+}
+
+.lista-vazia p {
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.rodape-lista {
+    display: flex;
+    justify-content: center;
+    padding: 30px 0 10px;
+}
+
+#sentinela {
+    height: 1px;
+}
+
+/* =========================================================
+   CORES DOS TIPOS
+   ========================================================= */
+.normal    { background-color: #a8a77a; }
+.fogo      { background-color: #ee8130; }
+.agua      { background-color: #6390f0; }
+.eletrico  { background-color: #f7d02c; }
+.grama     { background-color: #7ac74c; }
+.gelo      { background-color: #96d9d6; }
+.lutador   { background-color: #c22e28; }
+.veneno    { background-color: #a33ea1; }
+.terrestre { background-color: #e2bf65; }
+.voador    { background-color: #a98ff3; }
+.psiquico  { background-color: #f95587; }
+.inseto    { background-color: #a6b91a; }
+.pedra     { background-color: #b6a136; }
+.fantasma  { background-color: #735797; }
+.dragao    { background-color: #6f35fc; }
+.sombrio   { background-color: #705746; }
+.aco       { background-color: #b7b7ce; }
+.fada      { background-color: #d685ad; }
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+.modal {
+    border: none;
+    border-radius: 20px;
+    padding: 0;
+    width: min(680px, calc(100% - 24px));
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: auto;
+    background-color: var(--superficie);
+    color: var(--texto);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.modal[open] {
+    animation: abrirModal 0.25s ease-out;
+}
+
+@keyframes abrirModal {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+}
+
+.modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+}
+
+.modal-conteudo {
+    padding: 20px 25px 25px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--cor-tipo, #999) 35%, transparent) 0, transparent 260px);
+}
+
+.modal-topo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-titulo {
+    flex: 1;
+    text-align: center;
+}
+
+.modal-titulo h2 {
+    font-size: 26px;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.modal-numero {
+    font-weight: 800;
+    opacity: 0.7;
+}
+
+.modal-especie {
+    display: block;
+    font-size: 13px;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.botao-navegar,
+.botao-fechar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--borda);
+    background-color: var(--campo);
+    font-size: 22px;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: 0.2s;
+}
+
+.botao-fechar {
+    font-size: 16px;
+}
+
+.botao-navegar:not(:disabled):hover,
+.botao-fechar:hover {
+    background-color: var(--cartao-hover);
+}
+
+.modal-destaque {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 0 20px;
+}
+
+.modal-imagem {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.3));
+}
+
+.modal-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+.botao-acao {
+    padding: 7px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--borda);
+    background-color: var(--campo);
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.botao-acao:not(:disabled):hover {
+    background-color: var(--cartao-hover);
+}
+
+.botao-acao.ativo {
+    background-color: #ffcb05;
+    color: #333;
+    border-color: #c79f00;
+}
+
+.abas {
+    display: flex;
+    border-bottom: 2px solid color-mix(in srgb, var(--borda) 30%, transparent);
+    margin-bottom: 18px;
+    overflow-x: auto;
+}
+
+.aba {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 10px 12px;
+    font-weight: 500;
+    opacity: 0.65;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+}
+
+.aba.ativa {
+    opacity: 1;
+    border-bottom-color: var(--cor-tipo, var(--destaque));
+}
+
+.painel-aba {
+    display: none;
+    min-height: 180px;
+}
+
+.painel-aba.ativo {
+    display: block;
+}
+
+.modal-descricao {
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+.tabela-dados {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 20px;
+    font-size: 14px;
+}
+
+.tabela-dados dt {
+    font-weight: 500;
+    opacity: 0.7;
+}
+
+.oculta {
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.selos {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.selo {
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.selo.lendario { background-color: #c79f00; }
+.selo.mitico { background-color: #b44fd6; }
+.selo.bebe { background-color: #f08aa4; }
+
+.carregando {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 40px 0;
+    opacity: 0.8;
+}
+
+.carregando img {
+    width: 26px;
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+.erro {
+    color: #c22e28;
+    text-align: center;
+    padding: 30px 0;
+}
+
+.dica {
+    font-size: 13px;
+    opacity: 0.75;
+    margin-top: 15px;
+}
+
+.centro {
+    text-align: center;
+}
+
+.subtitulo {
+    font-weight: 800;
+    font-size: 15px;
+    margin: 15px 0 10px;
+}
+
+.subtitulo:first-child {
+    margin-top: 0;
+}
+
+/* Status */
+.lista-status li {
+    display: grid;
+    grid-template-columns: 95px 40px 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.nome-status {
+    opacity: 0.75;
+}
+
+.valor-status {
+    font-weight: 800;
+    text-align: right;
+}
+
+.barra-status {
+    height: 10px;
+    border-radius: 10px;
+    background-color: color-mix(in srgb, var(--borda) 20%, transparent);
+    overflow: hidden;
+}
+
+.barra-status span {
+    display: block;
+    height: 100%;
+    border-radius: 10px;
+    animation: crescer 0.6s ease-out;
+    transform-origin: left;
+}
+
+@keyframes crescer {
+    from { transform: scaleX(0); }
+}
+
+.total-status {
+    border-top: 1px solid color-mix(in srgb, var(--borda) 30%, transparent);
+    padding-top: 10px;
+}
+
+/* Evoluções */
+.cadeia-evolutiva {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.estagio {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.estagio:has(> :nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.membro-evolucao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px;
+    border-radius: 15px;
+    border: 2px solid transparent;
+    background-color: var(--cartao);
+    min-width: 120px;
+    transition: 0.2s;
+}
+
+button.membro-evolucao:hover {
+    background-color: var(--cartao-hover);
+    transform: translateY(-2px);
+}
+
+.membro-evolucao.atual {
+    border-color: var(--cor-tipo, var(--destaque));
+}
+
+.membro-evolucao img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+.gatilho {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.8;
+    text-align: center;
+    max-width: 130px;
+}
+
+.nome-evolucao {
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.numero-evolucao {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* Fraquezas */
+.grade-tipos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.grade-tipos .tipo {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.grade-tipos .tipo b {
+    background-color: rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+    padding: 0 5px;
+    font-size: 12px;
+}
+
+/* =========================================================
+   EQUIPE
+   ========================================================= */
+.modal-equipe .modal-topo {
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.modal-equipe h2 {
+    font-weight: 800;
+    font-size: 22px;
+}
+
+.slots-equipe {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.slot {
+    position: relative;
+    border-radius: 15px;
+    background-color: var(--cartao);
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-top: 4px solid var(--cor-tipo, transparent);
+}
+
+.slot.vazio {
+    border: 2px dashed color-mix(in srgb, var(--borda) 50%, transparent);
+    opacity: 0.6;
+    font-size: 13px;
+}
+
+.slot.vazio img {
+    width: 30px;
+    opacity: 0.5;
+}
+
+.abrir-membro {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px;
+    width: 100%;
+}
+
+.abrir-membro img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.mini-tipos {
+    display: flex;
+    gap: 4px;
+}
+
+.mini-tipos .tipo {
+    padding: 2px 6px;
+    font-size: 10px;
+    border-radius: 6px;
+}
+
+.remover-membro {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(0, 0, 0, 0.15);
+    font-size: 11px;
+}
+
+.remover-membro:hover {
+    background-color: #c22e28;
+    color: #fff;
+}
+
+.alerta-equipe {
+    background-color: #fde2e1;
+    color: #8a1f1b;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.alerta-equipe.ok {
+    background-color: #dff5e3;
+    color: #1d6b31;
+}
+
+.grade-analise {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.grade-analise li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    padding: 4px;
+    border-radius: 10px;
+}
+
+.grade-analise li.perigo {
+    background-color: rgba(194, 46, 40, 0.15);
+}
+
+.grade-analise .tipo {
+    width: 78px;
+    text-align: center;
+    padding: 4px;
+    font-size: 12px;
+}
+
+.contagem.fraco { color: #c22e28; font-weight: 500; }
+.contagem.resistente { color: #2a8a3e; font-weight: 500; }
+.modo-escuro .contagem.fraco { color: #ff7b75; }
+.modo-escuro .contagem.resistente { color: #6fdc86; }
+
+/* =========================================================
+   EXTRAS
+   ========================================================= */
+.botao-topo {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--destaque);
+    color: #fff;
+    font-size: 20px;
+    box-shadow: var(--sombra);
+    z-index: 4;
+}
+
+.botao-topo[hidden] {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    padding: 20px 25px 30px;
+    opacity: 0.75;
+}
+
+footer a {
+    color: inherit;
+}
+
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
+@media (max-width: 600px) {
+    header {
+        padding: 15px;
+    }
+
+    header .titulo {
+        display: none;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    main .listagem-pokemon {
+        gap: 20px 12px;
+    }
+
+    main .cartao-pokemon {
+        width: calc(50% - 6px);
+        padding: 12px 10px;
+    }
+
+    main .cartao-pokemon .informacoes span {
+        font-size: 12px;
+    }
+
+    main .cartao-pokemon .tipos {
+        gap: 6px;
+    }
+
+    .tipo {
+        font-size: 12px;
+        padding: 6px;
+    }
+
+    .barra-ferramentas {
+        position: static;
+    }
+
+    .barra-ferramentas select {
+        flex: 1 1 45%;
+    }
+
+    .modal-conteudo {
+        padding: 15px;
+    }
+
+    .modal-titulo h2 {
+        font-size: 20px;
+    }
+
+    .modal-imagem {
+        width: 150px;
+        height: 150px;
+    }
+
+    .slots-equipe {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
